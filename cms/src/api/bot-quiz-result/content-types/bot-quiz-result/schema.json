@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bot_quiz_results",
+  "info": {
+    "singularName": "bot-quiz-result",
+    "pluralName": "bot-quiz-results",
+    "displayName": "Bot Quiz Result"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "question": { "type": "relation", "relation": "manyToOne", "target": "api::bot-quiz-question.bot-quiz-question" },
+    "delivered_date": { "type": "date", "required": true },
+    "channel": { "type": "enumeration", "enum": ["telegram","whatsapp"], "required": true },
+    "telegram_poll_id": { "type": "string" },
+    "votes_a": { "type": "integer", "default": 0 },
+    "votes_b": { "type": "integer", "default": 0 },
+    "votes_c": { "type": "integer", "default": 0 },
+    "votes_d": { "type": "integer", "default": 0 },
+    "votes_true": { "type": "integer", "default": 0 },
+    "votes_false": { "type": "integer", "default": 0 },
+    "total_votes": { "type": "integer", "default": 0 },
+    "revealed": { "type": "boolean", "default": false }
+  }
+}

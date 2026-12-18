@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "videos",
+  "info": {
+    "singularName": "video",
+    "pluralName": "videos",
+    "displayName": "Video",
+    "description": "Video archive"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "category": {
+      "type": "enumeration",
+      "enum": ["cultural_performance","interview","documentary","ceremony","community_event","education","announcement","other"],
+      "required": true
+    },
+    "description": { "type": "text" },
+    "people_shown": { "type": "string" },
+    "location": { "type": "string" },
+    "recording_date": { "type": "date" },
+    "event_name": { "type": "string" },
+    "language": { "type": "string", "default": "English" },
+    "contributor": { "type": "relation", "relation": "manyToOne", "target": "plugin::users-permissions.user" },
+    "rights": { "type": "string" },
+    "video_file": { "type": "media", "multiple": false, "allowedTypes": ["videos"] },
+    "privacy_status": {
+      "type": "enumeration",
+      "enum": ["public","members_only","private"],
+      "default": "public"
+    },
+    "original_file_url": { "type": "string" },
+    "low_res_url": { "type": "string" },
+    "standard_res_url": { "type": "string" },
+    "thumbnail_url": { "type": "string" },
+    "processing_status": {
+      "type": "enumeration",
+      "enum": ["pending","processing","ready","failed"],
+      "default": "pending"
+    },
+    "download_allowed": { "type": "boolean", "default": false },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "tags": { "type": "relation", "relation": "manyToMany", "target": "api::tag.tag" }
+  }
+}

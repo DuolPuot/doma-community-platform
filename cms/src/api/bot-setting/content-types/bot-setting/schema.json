@@ -1,0 +1,15 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bot_settings",
+  "info": {
+    "singularName": "bot-setting",
+    "pluralName": "bot-settings",
+    "displayName": "Bot Setting"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "key": { "type": "string", "required": true, "unique": true },
+    "value": { "type": "text", "required": true },
+    "description": { "type": "string" }
+  }
+}

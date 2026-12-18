@@ -1,0 +1,15 @@
+{
+  "name": "doma-community-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:cms": "npm run develop --prefix cms",
+    "dev:bot": "npm run dev --prefix bot",
+    "build:frontend": "npm run build --prefix frontend",
+    "build:cms": "npm run build --prefix cms",
+    "test": "npm run test --prefix bot && npm run test --prefix frontend",
+    "test:services": "docker compose -f docker-compose.test.yml up -d",
+    "test:services:down": "docker compose -f docker-compose.test.yml down"
+  }
+}

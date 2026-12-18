@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "audio_tracks",
+  "info": {
+    "singularName": "audio-track",
+    "pluralName": "audio-tracks",
+    "displayName": "Audio Track",
+    "description": "Music and audio archive"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "singer": { "type": "string" },
+    "songwriter": { "type": "string" },
+    "category": {
+      "type": "enumeration",
+      "enum": ["traditional_song","modern_song","praise_song","historical_recording","poetry","speech","interview","other"],
+      "required": true
+    },
+    "language": { "type": "string", "default": "English" },
+    "genre": { "type": "string" },
+    "year": { "type": "integer" },
+    "description": { "type": "text" },
+    "original_file_url": { "type": "string" },
+    "web_copy_url": { "type": "string" },
+    "processing_status": {
+      "type": "enumeration",
+      "enum": ["pending","processing","ready","failed"],
+      "default": "pending"
+    },
+    "audio_file": { "type": "media", "multiple": false, "allowedTypes": ["audios","files"] },
+    "artwork": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "source": { "type": "string" },
+    "rights": { "type": "string" },
+    "download_allowed": { "type": "boolean", "default": false },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "tags": { "type": "relation", "relation": "manyToMany", "target": "api::tag.tag" }
+  }
+}

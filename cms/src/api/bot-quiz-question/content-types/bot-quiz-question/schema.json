@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bot_quiz_questions",
+  "info": {
+    "singularName": "bot-quiz-question",
+    "pluralName": "bot-quiz-questions",
+    "displayName": "Bot Quiz Question"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "question_text": { "type": "text", "required": true },
+    "question_type": {
+      "type": "enumeration",
+      "enum": ["multiple_choice","true_false"],
+      "required": true
+    },
+    "option_a": { "type": "string" },
+    "option_b": { "type": "string" },
+    "option_c": { "type": "string" },
+    "option_d": { "type": "string" },
+    "correct_answer": { "type": "string", "required": true },
+    "explanation": { "type": "text", "required": true },
+    "source_content_type": { "type": "string" },
+    "source_content_id": { "type": "string" },
+    "used_on": { "type": "date" },
+    "created_by_user": { "type": "relation", "relation": "manyToOne", "target": "plugin::users-permissions.user" }
+  }
+}

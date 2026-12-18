@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news_articles",
+  "info": {
+    "singularName": "news-article",
+    "pluralName": "news-articles",
+    "displayName": "News Article",
+    "description": "News, announcements and statements"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "author": { "type": "relation", "relation": "manyToOne", "target": "plugin::users-permissions.user" },
+    "category": { "type": "relation", "relation": "manyToOne", "target": "api::category.category" },
+    "featured_image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "summary": { "type": "text" },
+    "body": { "type": "richtext", "required": true },
+    "publication_date": { "type": "datetime" },
+    "correction_note": { "type": "text" },
+    "correction_date": { "type": "datetime" },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "tags": { "type": "relation", "relation": "manyToMany", "target": "api::tag.tag" },
+    "cross_post_telegram": { "type": "boolean", "default": true },
+    "cross_post_facebook": { "type": "boolean", "default": true },
+    "cross_post_email": { "type": "boolean", "default": false }
+  }
+}

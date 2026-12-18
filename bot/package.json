@@ -1,0 +1,30 @@
+{
+  "name": "gatwech-kueth-bot",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test test/conversation.test.js test/knowledge.test.js test/community-awareness.test.js test/ai.test.js test/whatsapp.test.js"
+  },
+  "dependencies": {
+    "@adiwajshing/baileys": "^4.2.0",
+    "@google/generative-ai": "^0.24.1",
+    "@whiskeysockets/baileys": "^7.2.0",
+    "axios": "^1.6.8",
+    "bull": "^4.12.0",
+    "dotenv": "^16.4.5",
+    "groq-sdk": "^1.6.0",
+    "ioredis": "^5.3.2",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2",
+    "openai": "^6.49.0",
+    "pino": "^9.1.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "telegraf": "^4.16.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leaders",
+  "info": {
+    "singularName": "leader",
+    "pluralName": "leaders",
+    "displayName": "Leader",
+    "description": "Leaders and institutions directory"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "full_name": { "type": "string", "required": true },
+    "public_title": { "type": "string" },
+    "portrait": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "leadership_category": {
+      "type": "enumeration",
+      "enum": ["political","government_admin","community_org","religious","traditional","other"],
+      "required": true
+    },
+    "institution": { "type": "string" },
+    "position": { "type": "string" },
+    "locality": { "type": "string" },
+    "start_year": { "type": "string", "default": "Unknown" },
+    "end_year": { "type": "string", "default": "Unknown" },
+    "is_current": { "type": "boolean", "default": false },
+    "biography": { "type": "richtext" },
+    "achievements": { "type": "text" },
+    "sources": { "type": "text" },
+    "verification_status": {
+      "type": "enumeration",
+      "enum": ["verified","under_review","not_confirmed"],
+      "default": "under_review"
+    },
+    "predecessor": { "type": "relation", "relation": "oneToOne", "target": "api::leader.leader" },
+    "successor": { "type": "relation", "relation": "oneToOne", "target": "api::leader.leader" },
+    "editor_notes": { "type": "text" },
+    "slug": { "type": "uid", "targetField": "full_name", "required": true },
+    "related_media": { "type": "media", "multiple": true, "allowedTypes": ["images","files","audios","videos"] },
+    "tags": { "type": "relation", "relation": "manyToMany", "target": "api::tag.tag" }
+  }
+}

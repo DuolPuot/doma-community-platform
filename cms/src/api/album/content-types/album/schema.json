@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "albums",
+  "info": {
+    "singularName": "album",
+    "pluralName": "albums",
+    "displayName": "Album",
+    "description": "Photo albums"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "category": {
+      "type": "enumeration",
+      "enum": ["year","event","place","subject","people","cultural_activity","collection"],
+      "default": "collection"
+    },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "cover_photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "photos": { "type": "relation", "relation": "oneToMany", "target": "api::photo.photo", "mappedBy": "album" }
+  }
+}

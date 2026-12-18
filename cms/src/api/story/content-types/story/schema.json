@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stories",
+  "info": {
+    "singularName": "story",
+    "pluralName": "stories",
+    "displayName": "Story",
+    "description": "History and community stories"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "summary": { "type": "text" },
+    "body": { "type": "richtext" },
+    "author_narrator": { "type": "string" },
+    "contributor": { "type": "relation", "relation": "manyToOne", "target": "plugin::users-permissions.user" },
+    "date_period": { "type": "string" },
+    "place": { "type": "string" },
+    "language": { "type": "string", "default": "English" },
+    "source": { "type": "text" },
+    "verification_status": {
+      "type": "enumeration",
+      "enum": ["verified", "under_review", "disputed", "awaiting_info"],
+      "default": "under_review"
+    },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "tags": { "type": "relation", "relation": "manyToMany", "target": "api::tag.tag" },
+    "related_media": { "type": "media", "multiple": true, "allowedTypes": ["images", "files", "audios"] },
+    "featured_image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "photos",
+  "info": {
+    "singularName": "photo",
+    "pluralName": "photos",
+    "displayName": "Photo",
+    "description": "Photo gallery"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "caption": { "type": "text" },
+    "photographer": { "type": "string" },
+    "date_period": { "type": "string" },
+    "location": { "type": "string" },
+    "people_shown": { "type": "string" },
+    "rights": { "type": "string" },
+    "privacy_status": {
+      "type": "enumeration",
+      "enum": ["public","members_only","private"],
+      "default": "public"
+    },
+    "original_url": { "type": "string" },
+    "web_url": { "type": "string" },
+    "thumbnail_url": { "type": "string" },
+    "processing_status": {
+      "type": "enumeration",
+      "enum": ["pending","processing","ready","failed"],
+      "default": "pending"
+    },
+    "download_allowed": { "type": "boolean", "default": false },
+    "image_file": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "album": { "type": "relation", "relation": "manyToOne", "target": "api::album.album" },
+    "tags": { "type": "relation", "relation": "manyToMany", "target": "api::tag.tag" }
+  }
+}
