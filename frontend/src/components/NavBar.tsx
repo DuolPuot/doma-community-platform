@@ -22,11 +22,11 @@ const NAV = [
 export default function NavBar() {
   const [open,     setOpen]     = useState(false)
   const [srchOpen, setSrchOpen] = useState(false)
-  const [raised,   setRaised]   = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
-    const fn = () => setRaised(window.scrollY > 4)
+    const fn = () => setScrolled(window.scrollY > 4)
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
@@ -34,39 +34,53 @@ export default function NavBar() {
 
   return (
     <header className="sticky top-0 z-50">
-
-      {/* ── Main bar ─────────────────────────────── */}
+      {/* ── Main bar ── */}
       <div
-        className={clsx('transition-shadow duration-300', raised && 'shadow-nav')}
-        style={{ background: 'linear-gradient(135deg, #0a3d1e 0%, #15803d 55%, #0369a1 100%)' }}
+        className="transition-shadow duration-300"
+        style={{
+          background:  'linear-gradient(135deg, #071f12 0%, #0a3d1e 45%, #15803d 70%, #0369a1 100%)',
+          boxShadow: scrolled ? '0 2px 20px rgba(7,31,18,0.35)' : 'none',
+        }}
       >
         <div className="wrap-lg">
-          <div className="flex items-center h-14 gap-3">
+          <div className="flex items-center h-14 gap-2">
 
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 shrink-0 group mr-3">
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center font-heading font-black text-doma-ink text-sm flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                style={{ background: 'linear-gradient(135deg, #fcd34d, #f59e0b)', boxShadow: '0 0 12px rgba(245,158,11,0.4)' }}
+                className="w-8 h-8 rounded-full flex items-center justify-center font-heading font-black text-doma-ink text-sm flex-shrink-0"
+                style={{
+                  background:  'linear-gradient(135deg, #fcd34d, #f59e0b)',
+                  boxShadow:   '0 0 10px rgba(245,158,11,0.35)',
+                  transition:  'transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.2s ease',
+                }}
               >D</div>
-              <span className="hidden sm:block font-heading font-bold text-white text-[14px] leading-tight">
+              <span className="hidden sm:block font-heading font-bold text-white text-[14px] leading-tight
+                               transition-opacity duration-150 group-hover:opacity-80">
                 Doma Community
               </span>
             </Link>
 
-            {/* Separator */}
-            <div className="hidden lg:block w-px h-5 bg-white/20 mr-1 flex-shrink-0" />
+            <div className="hidden lg:block w-px h-5 bg-white/15 mr-1 flex-shrink-0" />
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-0.5 flex-1 min-w-0" aria-label="Main">
+            <nav className="hidden lg:flex items-center gap-0.5 flex-1 min-w-0" aria-label="Main navigation">
               {NAV.map(item => {
-                const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
+                const isActive = pathname === item.href || (item.href !== '/login' && pathname.startsWith(`${item.href}/`))
+                const isSignIn = item.href === '/login'
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
-                    className={clsx('npill', isActive && 'npill-on')}
+                    className={clsx(
+                      'relative px-3 py-1.5 rounded-md text-[13px] font-medium transition-all duration-150 select-none',
+                      isActive
+                        ? 'bg-white/20 text-white font-semibold'
+                        : isSignIn
+                          ? 'text-doma-gold-light hover:text-white hover:bg-white/12 font-semibold border border-white/20 hover:border-white/35'
+                          : 'text-white/70 hover:text-white hover:bg-white/12'
+                    )}
                   >
                     {item.label}
                   </Link>
@@ -82,58 +96,50 @@ export default function NavBar() {
               <button
                 type="button"
                 onClick={() => { setSrchOpen(v => !v); setOpen(false) }}
-                className="md:hidden p-2 rounded-md text-white/60 hover:bg-white/10 hover:text-white transition-colors"
+                className="md:hidden p-2 rounded-md text-white/60 hover:bg-white/10 hover:text-white transition-all duration-150 active:scale-95"
                 aria-label="Search"
                 aria-expanded={srchOpen}
-                aria-controls="mobile-search"
               ><HiSearch className="h-5 w-5" /></button>
               <button
                 type="button"
                 onClick={() => { setOpen(v => !v); setSrchOpen(false) }}
-                className="lg:hidden p-2 rounded-md text-white/60 hover:bg-white/10 hover:text-white transition-colors"
+                className="lg:hidden p-2 rounded-md text-white/60 hover:bg-white/10 hover:text-white transition-all duration-150 active:scale-95"
                 aria-label={open ? 'Close menu' : 'Open menu'}
                 aria-expanded={open}
-                aria-controls="mobile-navigation"
-              >{open ? <HiX className="h-5 w-5" /> : <HiMenu className="h-5 w-5" />}</button>
+              >
+                <span className={clsx('block transition-transform duration-200', open ? 'rotate-90' : 'rotate-0')}>
+                  {open ? <HiX className="h-5 w-5" /> : <HiMenu className="h-5 w-5" />}
+                </span>
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── Accent strip ────────────────────────── */}
-      <div
-        className="h-0.5"
-        style={{ background: 'linear-gradient(90deg, #15803d 0%, #fcd34d 40%, #0ea5e9 70%, #15803d 100%)' }}
-      />
+      {/* ── Accent strip ── */}
+      <div className="h-[2px]"
+        style={{ background: 'linear-gradient(90deg, #15803d 0%, #fcd34d 35%, #0ea5e9 68%, #15803d 100%)' }} />
 
-      {/* ── Mobile search ───────────────────────── */}
+      {/* ── Mobile search ── */}
       {srchOpen && (
-        <div id="mobile-search" className="md:hidden animate-slide-dn" style={{ background: '#0a3d1e' }}>
+        <div className="md:hidden animate-slide-dn border-b border-white/10" style={{ background: '#071f12' }}>
           <div className="wrap-lg py-3"><SearchBar autoFocus /></div>
         </div>
       )}
 
-      {/* ── Mobile nav ──────────────────────────── */}
+      {/* ── Mobile nav ── */}
       {open && (
-        <div
-          id="mobile-navigation"
-          className="lg:hidden animate-slide-dn border-b border-white/10"
-          style={{ background: 'linear-gradient(180deg, #0a3d1e 0%, #0c4a6e 100%)' }}
-        >
+        <div className="lg:hidden animate-slide-dn border-b border-white/10"
+          style={{ background: 'linear-gradient(180deg, #0a3d1e 0%, #0c4a6e 100%)' }}>
           <div className="wrap-lg py-3">
             <div className="grid grid-cols-4 gap-1.5">
               {NAV.map(item => {
-                const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
+                const isActive = pathname === item.href || (item.href !== '/login' && pathname.startsWith(`${item.href}/`))
                 return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={isActive ? 'page' : undefined}
+                  <Link key={item.href} href={item.href} aria-current={isActive ? 'page' : undefined}
                     className={clsx(
-                      'flex items-center justify-center py-2.5 rounded-lg text-[12px] font-medium transition-all duration-150',
-                      isActive
-                        ? 'bg-white/20 text-white font-semibold'
-                        : 'text-white/65 hover:bg-white/10 hover:text-white'
+                      'flex items-center justify-center py-2.5 rounded-lg text-[12px] font-medium transition-all duration-150 active:scale-95',
+                      isActive ? 'bg-white/20 text-white font-semibold' : 'text-white/65 hover:bg-white/10 hover:text-white'
                     )}
                   >{item.label}</Link>
                 )
